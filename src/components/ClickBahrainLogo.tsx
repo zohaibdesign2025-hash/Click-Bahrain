@@ -98,21 +98,21 @@ export const ClickBahrainLogo: React.FC<ClickBahrainLogoProps> = ({
           className="font-archivo font-extrabold tracking-[0.05em] leading-none text-[16px] sm:text-[18px]"
           style={{ color: primaryText }}
         >
-          Click <span style={{ color: primaryAccent }}>Bahrain</span>
+          Bahrain <span style={{ color: primaryAccent }}>Beauty</span>
         </span>
       ) : size === 'lg' ? (
         <span
           className="font-archivo font-extrabold tracking-[0.04em] leading-none text-2xl sm:text-[28px]"
           style={{ color: primaryText }}
         >
-          Click <span style={{ color: primaryAccent }}>Bahrain</span>
+          Bahrain <span style={{ color: primaryAccent }}>Beauty</span>
         </span>
       ) : (
         <span
           className="font-archivo font-extrabold uppercase tracking-[0.04em] leading-none text-[15px]"
           style={{ color: primaryText }}
         >
-          CLICK <span style={{ color: primaryAccent }}>BAHRAIN</span>
+          BAHRAIN <span style={{ color: primaryAccent }}>BEAUTY</span>
         </span>
       )}
     </div>
