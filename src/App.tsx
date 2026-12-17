@@ -29,6 +29,11 @@ export default function App() {
   const [salonsTab, setSalonsTab] = useState<'Featured' | DirectoryCategory>('Featured');
   const [clinicsTab, setClinicsTab] = useState<'Featured' | DirectoryCategory>('Featured');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [openFooterSections, setOpenFooterSections] = useState<Record<string, boolean>>({});
+
+  const toggleFooterSection = (id: string) => {
+    setOpenFooterSections((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const faqItems = [
     {
@@ -800,69 +805,119 @@ export default function App() {
             </span>
           </div>
 
-          <div className="py-10 sm:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 border-b border-white/15">
-            <div>
-              <h4 className="font-mono text-[10px] tracking-[0.16em] uppercase text-white/65 mb-3">
-                ABOUT
-              </h4>
-              <p className="text-xs leading-relaxed text-white/85">
-                Clickbahrain.com — Bahrain&apos;s dedicated Hair, Beauty, Spa &amp; Wellness Portal connecting residents and visitors with trusted salons, day spas, dermatology clinics, and beauty stores across the Kingdom.
-              </p>
-            </div>
-
-            <div>
-              <h4 className="font-mono text-[10px] tracking-[0.16em] uppercase text-white/65 mb-3">
-                EXPLORE
-              </h4>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:block sm:space-y-1.5 text-xs text-white/85">
-                {PORTAL_CATEGORIES.map((cat) => (
-                  <li key={cat.id}>
+          {(() => {
+            const footerSections = [
+              {
+                id: 'about',
+                title: 'ABOUT',
+                content: (
+                  <p className="text-xs leading-relaxed text-white/85">
+                    Clickbahrain.com — Bahrain&apos;s dedicated Hair, Beauty, Spa &amp; Wellness Portal connecting residents and visitors with trusted salons, day spas, dermatology clinics, and beauty stores across the Kingdom.
+                  </p>
+                ),
+              },
+              {
+                id: 'explore',
+                title: 'EXPLORE',
+                content: (
+                  <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:block sm:space-y-1.5 text-xs text-white/85">
+                    {PORTAL_CATEGORIES.map((cat) => (
+                      <li key={cat.id}>
+                        <button
+                          type="button"
+                          onClick={() => openDirectory(cat.id)}
+                          className="hover:text-[#FBCFE8] transition-colors cursor-pointer text-left"
+                        >
+                          {cat.label}
+                        </button>
+                      </li>
+                    ))}
+                    <li>
+                      <button
+                        type="button"
+                        onClick={() => setContactOpen(true)}
+                        className="hover:text-[#FBCFE8] transition-colors cursor-pointer text-left"
+                      >
+                        Contact Us
+                      </button>
+                    </li>
+                  </ul>
+                ),
+              },
+              {
+                id: 'disclaimer',
+                title: 'DISCLAIMER',
+                content: (
+                  <p className="text-xs leading-relaxed text-white/85">
+                    Operating hours and service menus are subject to seasonal changes. Please contact each salon, spa, or dermatology clinic directly to confirm availability and appointments.
+                  </p>
+                ),
+              },
+              {
+                id: 'support',
+                title: 'DIRECTORY SUPPORT',
+                content: (
+                  <>
+                    <p className="text-xs leading-relaxed text-white/85">
+                      Want to add your Bahrain salon, spa, or beauty store, or update an existing listing? Reach out to our editorial team directly.
+                    </p>
                     <button
                       type="button"
-                      onClick={() => openDirectory(cat.id)}
-                      className="hover:text-[#FBCFE8] transition-colors cursor-pointer text-left"
+                      onClick={() => setContactOpen(true)}
+                      className="mt-4 inline-block font-mono text-[10px] tracking-[0.14em] uppercase text-white border-b border-white/45 pb-0.5 hover:border-white transition-colors cursor-pointer"
                     >
-                      {cat.label}
+                      CONTACT US →
                     </button>
-                  </li>
-                ))}
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setContactOpen(true)}
-                    className="hover:text-[#FBCFE8] transition-colors cursor-pointer text-left"
-                  >
-                    Contact Us
-                  </button>
-                </li>
-              </ul>
-            </div>
+                  </>
+                ),
+              },
+            ];
 
-            <div>
-              <h4 className="font-mono text-[10px] tracking-[0.16em] uppercase text-white/65 mb-3">
-                DISCLAIMER
-              </h4>
-              <p className="text-xs leading-relaxed text-white/85">
-                Operating hours and service menus are subject to seasonal changes. Please contact each salon, spa, or dermatology clinic directly to confirm availability and appointments.
-              </p>
-            </div>
+            return (
+              <>
+                {/* Mobile Expandable Footer Sections */}
+                <div className="sm:hidden divide-y divide-white/15 border-b border-white/15">
+                  {footerSections.map((section) => {
+                    const isOpen = !!openFooterSections[section.id];
+                    return (
+                      <div key={section.id}>
+                        <button
+                          type="button"
+                          onClick={() => toggleFooterSection(section.id)}
+                          aria-expanded={isOpen}
+                          className="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer group"
+                        >
+                          <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-white/75 group-hover:text-white transition-colors">
+                            {section.title}
+                          </span>
+                          <span className="text-white/75 group-hover:text-white transition-colors shrink-0">
+                            {isOpen ? (
+                              <Minus className="w-4 h-4 stroke-[1.75]" />
+                            ) : (
+                              <Plus className="w-4 h-4 stroke-[1.75]" />
+                            )}
+                          </span>
+                        </button>
+                        {isOpen && <div className="pb-5">{section.content}</div>}
+                      </div>
+                    );
+                  })}
+                </div>
 
-            <div>
-              <h4 className="font-mono text-[10px] tracking-[0.16em] uppercase text-white/65 mb-3">
-                DIRECTORY SUPPORT
-              </h4>
-              <p className="text-xs leading-relaxed text-white/85">
-                Want to add your Bahrain salon, spa, or beauty store, or update an existing listing? Reach out to our editorial team directly.
-              </p>
-              <button
-                type="button"
-                onClick={() => setContactOpen(true)}
-                className="mt-4 inline-block font-mono text-[10px] tracking-[0.14em] uppercase text-white border-b border-white/45 pb-0.5 hover:border-white transition-colors cursor-pointer"
-              >
-                CONTACT US →
-              </button>
-            </div>
-          </div>
+                {/* Tablet & Desktop 4-Column Footer */}
+                <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-10 py-12 border-b border-white/15">
+                  {footerSections.map((section) => (
+                    <div key={section.id}>
+                      <h4 className="font-mono text-[10px] tracking-[0.16em] uppercase text-white/65 mb-3">
+                        {section.title}
+                      </h4>
+                      {section.content}
+                    </div>
+                  ))}
+                </div>
+              </>
+            );
+          })()}
 
           <div className="pt-6 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-3 sm:gap-4 font-mono text-[10px] tracking-[0.14em] uppercase text-white/60">
             <span>© 2026 CLICKBAHRAIN.COM</span>
